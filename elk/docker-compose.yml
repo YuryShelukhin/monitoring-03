@@ -92,6 +92,17 @@ services:
     depends_on:
       - logstash
 
+  log-generator:
+    image: alpine:latest
+    container_name: log-generator
+    command: >
+      sh -c "
+      while true; do
+        echo '{\"message\": \"Random event $(date)\", \"level\": \"info\", \"app\": \"generator\"}';
+        sleep 3;
+      done
+      "
+
 networks:
   elk:
     driver: bridge
